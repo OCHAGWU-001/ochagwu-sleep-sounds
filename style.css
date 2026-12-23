@@ -1,0 +1,139 @@
+/* OCHAGWU Sleep Sounds — calming night UI, responsive phone -> desktop.
+   Author: Isaac Ochagwu Ijachi */
+:root {
+  --bg1: #0b1026; --bg2: #1b2450; --bg3: #2b2a5e;
+  --card: rgba(255, 255, 255, 0.07);
+  --card-active: rgba(140, 160, 255, 0.20);
+  --ink: #eef1ff; --muted: #b9c2e8; --accent: #ffd97a; --accent2: #8ca0ff;
+  --radius: 18px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 55%, var(--bg3) 100%);
+  min-height: 100vh;
+  padding: 20px 16px 32px;
+  position: relative;
+  overflow-x: hidden;
+}
+.stars {
+  position: fixed; inset: 0; pointer-events: none; opacity: 0.8;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 32% 8%, #dfe6ff 50%, transparent 51%),
+    radial-gradient(2px 2px at 55% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 74% 12%, #ffeec2 50%, transparent 51%),
+    radial-gradient(2px 2px at 88% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 22% 42%, #dfe6ff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 66% 48%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 45% 62%, #ffeec2 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 92% 66%, #dfe6ff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 8% 78%, #fff 50%, transparent 51%);
+}
+.hero, main, footer { max-width: 960px; margin: 0 auto; position: relative; }
+.hero { text-align: center; padding: 18px 0 6px; }
+.moon { font-size: 54px; line-height: 1; filter: drop-shadow(0 0 18px rgba(255, 217, 122, 0.55)); }
+h1 { margin: 10px 0 4px; font-size: clamp(26px, 5vw, 40px); letter-spacing: 0.4px; }
+.tagline { margin: 0 0 12px; color: var(--muted); font-size: clamp(15px, 2.6vw, 18px); }
+.badges span {
+  display: inline-block; margin: 2px 4px; padding: 5px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 13px; color: var(--accent);
+}
+.panel {
+  background: var(--card); border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius); padding: 18px; margin: 16px 0;
+  backdrop-filter: blur(6px);
+}
+.panel h2 { margin: 0 0 6px; font-size: 20px; }
+.hint { color: var(--muted); margin: 4px 0 12px; font-size: 14px; line-height: 1.45; }
+.countdown { color: var(--accent); font-variant-numeric: tabular-nums; font-size: 18px; }
+
+.player { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.play-btn {
+  flex: 0 0 auto; min-width: 168px; min-height: 64px; border: none; cursor: pointer;
+  border-radius: 999px; padding: 14px 26px; font-size: 19px; font-weight: 700;
+  color: #1b2450; background: linear-gradient(135deg, #ffe9a8, var(--accent));
+  box-shadow: 0 6px 24px rgba(255, 217, 122, 0.35);
+  display: inline-flex; align-items: center; gap: 10px; justify-content: center;
+}
+.play-btn[aria-pressed="true"] { background: linear-gradient(135deg, #aebfff, var(--accent2)); color: #101736; }
+.play-btn:disabled { opacity: 0.55; cursor: default; }
+.player-side { flex: 1 1 260px; }
+.now-mixing { margin: 0 0 10px; font-size: 16px; min-height: 22px; }
+.master-label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+.wake-row { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-size: 14px; color: var(--muted); cursor: pointer; }
+.wake-row input { width: 20px; height: 20px; accent-color: var(--accent2); }
+
+input[type="range"] { width: 100%; accent-color: var(--accent); height: 32px; cursor: pointer; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  min-height: 44px; padding: 10px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.06);
+  color: var(--ink); font-size: 15px;
+}
+.chip[aria-pressed="true"] { background: var(--accent); color: #1b2450; font-weight: 700; border-color: var(--accent); }
+
+.preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.preset-card {
+  text-align: left; cursor: pointer; border-radius: 14px; padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.05);
+  color: var(--ink); min-height: 88px;
+}
+.preset-card .p-name { font-size: 16px; font-weight: 700; display: block; margin-bottom: 4px; }
+.preset-card .p-blurb { font-size: 13px; color: var(--muted); line-height: 1.4; display: block; }
+.preset-card[aria-pressed="true"] { background: var(--card-active); border-color: var(--accent2); }
+.preset-card:hover, .sound-card:hover { border-color: rgba(255, 255, 255, 0.4); }
+
+.sound-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.sound-card {
+  border-radius: 14px; padding: 14px; border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05); transition: background 0.2s, border-color 0.2s;
+}
+.sound-card.active { background: var(--card-active); border-color: var(--accent); }
+.sound-toggle {
+  width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+  color: var(--ink); padding: 0; min-height: 48px;
+}
+.sound-toggle .s-icon { font-size: 30px; display: block; margin-bottom: 4px; }
+.sound-toggle .s-name { font-size: 16px; font-weight: 700; display: block; }
+.sound-toggle .s-blurb { font-size: 13px; color: var(--muted); display: block; margin-top: 2px; }
+.sound-card .vol-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.sound-card .vol-row output { min-width: 42px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+.sound-card:not(.active) .vol-row { opacity: 0.45; }
+
+.ghost-btn {
+  margin-top: 14px; min-height: 44px; padding: 10px 18px; border-radius: 999px;
+  background: transparent; color: var(--muted); cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.3); font-size: 15px;
+}
+.premium p { line-height: 1.55; color: var(--muted); margin: 0; }
+.premium strong { color: var(--accent); }
+footer { text-align: center; color: var(--muted); font-size: 14px; padding-top: 8px; line-height: 1.5; }
+
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Christmas seasonal theme (seasonal.js adds .christmas-season 1–27 Dec,
+   auto-off 28 Dec). Warm festive accents over the night palette. */
+body.christmas-season { background: linear-gradient(180deg, #0a1f1a 0%, #123528 55%, #3d1f2e 100%); }
+body.christmas-season .play-btn { background: linear-gradient(135deg, #ffe9a8, #ffb84d); }
+.seasonal-banner {
+  max-width: 960px; margin: 0 auto 12px; text-align: center; position: relative; z-index: 2;
+  background: rgba(178, 34, 52, 0.85); color: #fff; border-radius: 12px;
+  padding: 10px 14px; font-weight: 600;
+}
+.seasonal-snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.seasonal-snow span { position: absolute; top: -24px; color: #fff; animation: snowfall linear infinite; }
+@keyframes snowfall { to { transform: translateY(110vh) rotate(320deg); } }
+
+@media (max-width: 560px) {
+  .player { flex-direction: column; align-items: stretch; }
+  .play-btn { width: 100%; }
+  .sound-grid, .preset-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-snow span { animation: none; }
+}

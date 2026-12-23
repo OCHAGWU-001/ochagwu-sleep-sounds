@@ -1,0 +1,15 @@
+android/obj/
+android/gen/
+android/assets/
+android/debug.keystore
+*.keystore
+*.idsig
+builds/*.apk
+builds/*.aab
+builds/*.exe
+builds/*.msix
+android/builds/
+windows/bin/
+windows/dist/
+windows/node_modules/
+windows/resources/

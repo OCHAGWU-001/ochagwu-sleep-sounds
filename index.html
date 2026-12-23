@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OCHAGWU Sleep Sounds</title>
+<meta name="description" content="Offline sleep sounds by Isaac Ochagwu Ijachi — mix rain, ocean, noise, fan, crickets and fireplace layers with a gentle fade-out sleep timer. No ads, no subscription.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<header class="hero">
+  <div class="moon" aria-hidden="true">🌙</div>
+  <h1>OCHAGWU Sleep Sounds</h1>
+  <p class="tagline">Mix calming layers, set the timer, drift off.</p>
+  <p class="badges"><span>100% offline</span><span>No ads</span><span>No subscription</span></p>
+</header>
+
+<main>
+  <section class="panel player" aria-label="Player">
+    <button id="playBtn" class="play-btn" type="button" aria-pressed="false">
+      <span id="playIcon" aria-hidden="true">▶</span>
+      <span id="playLabel">Play mix</span>
+    </button>
+    <div class="player-side">
+      <p id="nowMixing" class="now-mixing" role="status">Nothing selected yet — tap a sound below.</p>
+      <label class="master-label" for="masterVolume">Master volume</label>
+      <input id="masterVolume" type="range" min="0" max="100" value="80"
+             aria-label="Master volume">
+      <label class="wake-row">
+        <input id="wakeLock" type="checkbox">
+        Keep screen on while playing
+      </label>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Sleep timer">
+    <h2>⏲ Sleep timer <span id="timerCountdown" class="countdown" role="status"></span></h2>
+    <p class="hint">Sound fades out gently in the last minute, then stops.</p>
+    <div id="timerChips" class="chips" role="group" aria-label="Sleep timer length"></div>
+  </section>
+
+  <section class="panel" aria-label="Presets">
+    <h2>✨ Presets</h2>
+    <div id="presetGrid" class="preset-grid"></div>
+    <p class="hint">Streamer / Desktop Focus presets suit desktops and streaming
+      setups that stay awake. Laptops may sleep and pause the sound — keep yours
+      plugged in and check its sleep settings for all-night play.</p>
+  </section>
+
+  <section class="panel" aria-label="Sound layers">
+    <h2>🎚 Mix your layers</h2>
+    <p class="hint">Tap a card to add or remove it. Slide to balance each layer.</p>
+    <div id="soundGrid" class="sound-grid"></div>
+    <button id="clearBtn" class="ghost-btn" type="button">Clear mix</button>
+  </section>
+
+  <section class="panel premium" aria-label="Premium concept">
+    <h2>💎 Premium — coming soon</h2>
+    <p>Everything in this app is free: all 8 sounds, mixing, presets and the
+       timer. A future optional <strong>Premium unlock ($1.99 one-off, no
+       subscription)</strong> is planned for extra sound packs and saved custom
+       mixes. Nothing is locked today and there are no ads — ever.</p>
+  </section>
+</main>
+
+<footer>
+  <p>All sounds are original, generated loops — no recordings, no samples.</p>
+  <p>Made with care by <strong>Isaac Ochagwu Ijachi</strong> · OCHAGWU Sleep Sounds v1.0</p>
+</footer>
+
+<script src="sleep-core.js"></script>
+<script src="seasonal.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
