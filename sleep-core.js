@@ -107,7 +107,7 @@
   function fadeSeconds(totalSeconds) {
     var t = Number(totalSeconds);
     if (!isFinite(t) || t <= 0) return 0;
-    return Math.min(MAX_FADE_SECONDS, Math.max(5, Math.floor(t / 4)));
+    return Math.min(t, MAX_FADE_SECONDS, Math.max(5, Math.floor(t / 4)));
   }
 
   /* Master multiplier 1 -> 0 across the fade window at the end. */
@@ -131,14 +131,18 @@
   }
 
   function formatClock(totalSeconds) {
-    var s = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+    var raw = Number(totalSeconds);
+    var s = isFinite(raw) ? Math.max(0, Math.floor(raw)) : 0;
     var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
     function pad(n) { return (n < 10 ? '0' : '') + n; }
     return h > 0 ? h + ':' + pad(m) + ':' + pad(sec) : m + ':' + pad(sec);
   }
 
   function timerLabel(min) {
-    return min === 0 ? 'Off' : (min >= 60 ? (min / 60) + ' hr' : min + ' min');
+    if (!min || min < 0) return 'Off';
+    if (min < 60) return min + ' min';
+    var h = Math.floor(min / 60), m = min % 60;
+    return m ? h + ' hr ' + m + ' min' : h + ' hr';
   }
 
   var api = {

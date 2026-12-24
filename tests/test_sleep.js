@@ -85,4 +85,14 @@ t(() => assert.strictEqual(C.timerLabel(0), 'Off'));
 t(() => assert.strictEqual(C.timerLabel(45), '45 min'));
 t(() => assert.strictEqual(C.timerLabel(120), '2 hr'));
 
+// Edge cases: very short timers, non-finite clock, 90-min label.
+t(() => assert.strictEqual(C.fadeSeconds(4), 4));          // fade never exceeds timer
+t(() => assert.strictEqual(C.fadeSeconds(10), 5));
+t(() => assert.strictEqual(C.timerFactor(0.001, 4) <= 1, true));
+t(() => assert.strictEqual(C.formatClock(Infinity), '0:00'));
+t(() => assert.strictEqual(C.formatClock(NaN), '0:00'));
+t(() => assert.strictEqual(C.timerLabel(90), '1 hr 30 min'));
+t(() => assert.strictEqual(C.timerLabel(60), '1 hr'));
+t(() => assert.strictEqual(C.timerLabel(-5), 'Off'));
+
 console.log(`All ${n} sleep-core tests passed.`);
