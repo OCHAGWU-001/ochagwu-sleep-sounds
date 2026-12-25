@@ -139,7 +139,8 @@
   }
 
   function timerLabel(min) {
-    if (!min || min < 0) return 'Off';
+    min = Math.round(Number(min));
+    if (!isFinite(min) || min <= 0) return 'Off'; /* never 'Infinity hr NaN min' */
     if (min < 60) return min + ' min';
     var h = Math.floor(min / 60), m = min % 60;
     return m ? h + ' hr ' + m + ' min' : h + ' hr';

@@ -95,4 +95,10 @@ t(() => assert.strictEqual(C.timerLabel(90), '1 hr 30 min'));
 t(() => assert.strictEqual(C.timerLabel(60), '1 hr'));
 t(() => assert.strictEqual(C.timerLabel(-5), 'Off'));
 
+// Edge cases (25 Dec 2026): timer label never shows Infinity/NaN/fractions.
+t(() => assert.strictEqual(C.timerLabel(Infinity), 'Off'));
+t(() => assert.strictEqual(C.timerLabel(NaN), 'Off'));
+t(() => assert.strictEqual(C.timerLabel(45.6), '46 min'));
+t(() => assert.strictEqual(C.timerLabel('30'), '30 min'));
+
 console.log(`All ${n} sleep-core tests passed.`);
