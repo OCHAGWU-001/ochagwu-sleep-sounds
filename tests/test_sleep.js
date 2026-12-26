@@ -101,4 +101,9 @@ t(() => assert.strictEqual(C.timerLabel(NaN), 'Off'));
 t(() => assert.strictEqual(C.timerLabel(45.6), '46 min'));
 t(() => assert.strictEqual(C.timerLabel('30'), '30 min'));
 
+// Edge cases (26 Dec 2026): a layer that rounds to 0.00 is dropped,
+// not kept as a silent "active" sound.
+t(() => assert.deepStrictEqual(C.sanitizeMix({ rain: 0.004, ocean: 0.01 }), { ocean: 0.01 }));
+t(() => assert.strictEqual(C.activeCount({ rain: 0.001 }), 0));
+
 console.log(`All ${n} sleep-core tests passed.`);

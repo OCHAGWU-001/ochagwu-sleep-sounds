@@ -72,7 +72,10 @@
     Object.keys(mix).forEach(function (id) {
       if (!isSoundId(id)) return;
       var v = clamp01(mix[id], 0);
-      if (v > 0) out[id] = Math.round(v * 100) / 100;
+      // Drop after rounding: 0.004 rounds to a silent 0.00 layer, which
+      // must not survive as an "active" sound that plays nothing.
+      var rounded = Math.round(v * 100) / 100;
+      if (rounded > 0) out[id] = rounded;
     });
     return out;
   }
