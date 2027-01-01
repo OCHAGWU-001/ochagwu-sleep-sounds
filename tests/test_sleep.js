@@ -106,4 +106,6 @@ t(() => assert.strictEqual(C.timerLabel('30'), '30 min'));
 t(() => assert.deepStrictEqual(C.sanitizeMix({ rain: 0.004, ocean: 0.01 }), { ocean: 0.01 }));
 t(() => assert.strictEqual(C.activeCount({ rain: 0.001 }), 0));
 
+t(() => assert.deepStrictEqual(C.sanitizeMix(JSON.parse('{"__proto__":1,"rain":0.5}')), { rain: 0.5 }));
+t(() => assert.strictEqual({}.polluted, undefined));
 console.log(`All ${n} sleep-core tests passed.`);

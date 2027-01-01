@@ -69,8 +69,10 @@
   function sanitizeMix(mix) {
     var out = {};
     if (!mix || typeof mix !== 'object') return out;
-    Object.keys(mix).forEach(function (id) {
-      if (!isSoundId(id)) return;
+    /* Iterate the 8 known ids, not the input's keys: a corrupt/huge saved
+       mix (or __proto__ keys) cannot make sanitising slow or unsafe. */
+    SOUND_IDS.forEach(function (id) {
+      if (!Object.prototype.hasOwnProperty.call(mix, id)) return;
       var v = clamp01(mix[id], 0);
       // Drop after rounding: 0.004 rounds to a silent 0.00 layer, which
       // must not survive as an "active" sound that plays nothing.
