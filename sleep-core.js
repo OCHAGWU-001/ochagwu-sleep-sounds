@@ -58,6 +58,10 @@
   var MAX_FADE_SECONDS = 60;
 
   function clamp01(v, fallback) {
+    /* Corrupt saved values (true/null/'') must use the fallback,
+       never coerce to full volume (1) or silence (0). */
+    if (typeof v !== 'number' && typeof v !== 'string') return fallback;
+    if (typeof v === 'string' && !v.trim()) return fallback;
     var n = Number(v);
     if (!isFinite(n)) return fallback;
     return Math.min(1, Math.max(0, n));

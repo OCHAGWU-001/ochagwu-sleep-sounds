@@ -108,4 +108,9 @@ t(() => assert.strictEqual(C.activeCount({ rain: 0.001 }), 0));
 
 t(() => assert.deepStrictEqual(C.sanitizeMix(JSON.parse('{"__proto__":1,"rain":0.5}')), { rain: 0.5 }));
 t(() => assert.strictEqual({}.polluted, undefined));
+// Edge cases (2 Jan 2027): corrupt saved volumes use fallback, not 1/0.
+t(() => assert.deepStrictEqual(C.sanitizeMix({ rain: true, ocean: 0.5 }), { ocean: 0.5 }));
+t(() => assert.strictEqual(C.clamp01('', 0.8), 0.8));
+t(() => assert.strictEqual(C.clamp01(null, 0.8), 0.8));
+t(() => assert.strictEqual(C.clamp01('0.5', 0), 0.5)); // numeric string still works
 console.log(`All ${n} sleep-core tests passed.`);
